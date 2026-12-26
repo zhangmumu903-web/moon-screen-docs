@@ -18,7 +18,9 @@ for (const file of files) {
   pages.set(file, { html, ids })
 }
 
-for (const file of ['index', 'guide/getting-started', 'guide/network', 'guide/system',
+for (const file of ['index', 'dev/versions', 'dev/branches', 'dev/integration',
+  'dev/maintenance', 'dev/validation', 'dev/release',
+  'guide/getting-started', 'guide/network', 'guide/system',
   'guide/files', 'reference/faq', 'reference/versions']) {
   if (!pages.get(file + '.html')?.html.trim()) errors.add('缺少或空白页面 ' + file + '.html')
 }

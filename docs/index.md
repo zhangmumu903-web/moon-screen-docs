@@ -2,8 +2,8 @@
 layout: page
 sidebar: false
 aside: false
-title: 3D 打印机触屏使用手册
-description: 在 Moon Screen 上查看打印状态、设置网络、导入打印文件和核对设备版本。
+title: 研发概览
+description: 从主线、功能分支和本地补丁追溯版本来源，比较独有提交和合并冲突。
 search: false
 ---
 
