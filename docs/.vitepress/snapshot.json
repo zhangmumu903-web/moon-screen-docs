@@ -1,0 +1,153 @@
+{
+  "defaultBranch": "main",
+  "branches": [
+    {
+      "name": "main",
+      "sha": "a08bac2",
+      "ahead": 0,
+      "behind": 0,
+      "version": "1.2.25",
+      "build": "20261225",
+      "date": "2026.12.20",
+      "consistent": true
+    },
+    {
+      "name": "feat/moon-screen-version-catalog",
+      "sha": "3e97375",
+      "ahead": 20,
+      "behind": 4,
+      "version": "1.2.30",
+      "build": "20261230",
+      "date": "2026.12.23",
+      "consistent": true
+    },
+    {
+      "name": "feat/bundle-moon-receive-and-clean-restart",
+      "sha": "daa0bc7",
+      "ahead": 4,
+      "behind": 19,
+      "version": null,
+      "build": null,
+      "date": null,
+      "consistent": null
+    },
+    {
+      "name": "12.11版本",
+      "sha": "7231ab4",
+      "ahead": 0,
+      "behind": 18,
+      "version": null,
+      "build": null,
+      "date": null,
+      "consistent": null
+    },
+    {
+      "name": "12.12更新",
+      "sha": "07260eb",
+      "ahead": 0,
+      "behind": 13,
+      "version": "1.2.15",
+      "build": "20261214",
+      "date": "2026.12.14",
+      "consistent": true
+    },
+    {
+      "name": "codex/moon-screen-20261221-ce35e6db",
+      "sha": "83754ec",
+      "ahead": 1,
+      "behind": 4,
+      "version": "1.2.23",
+      "build": "20261223",
+      "date": "2026.12.21",
+      "consistent": true
+    },
+    {
+      "name": "feat/factory-mode",
+      "sha": "35b6510",
+      "ahead": 0,
+      "behind": 173,
+      "version": null,
+      "build": null,
+      "date": null,
+      "consistent": null
+    },
+    {
+      "name": "feat/transfer-progress",
+      "sha": "6ef30bc",
+      "ahead": 0,
+      "behind": 179,
+      "version": null,
+      "build": null,
+      "date": null,
+      "consistent": null
+    },
+    {
+      "name": "剩余时间测试",
+      "sha": "d206bd1",
+      "ahead": 0,
+      "behind": 132,
+      "version": null,
+      "build": null,
+      "date": null,
+      "consistent": null
+    }
+  ],
+  "tags": [
+    {
+      "name": "v1.2.25",
+      "sha": "a08bac2",
+      "version": "1.2.25"
+    },
+    {
+      "name": "v1.2.23",
+      "sha": "fc2d108",
+      "version": "1.2.23"
+    },
+    {
+      "name": "v1.2.22",
+      "sha": "17495d0",
+      "version": "1.2.22"
+    },
+    {
+      "name": "v1.2.21",
+      "sha": "29e3a00",
+      "version": "1.2.21"
+    },
+    {
+      "name": "v1.2.20",
+      "sha": "d9a85f6",
+      "version": "1.2.20"
+    }
+  ],
+  "comparisons": [
+    {
+      "left": "main",
+      "right": "feat/moon-screen-version-catalog",
+      "base": "17495d0",
+      "a": 4,
+      "b": 20,
+      "conflicts": 5
+    },
+    {
+      "left": "main",
+      "right": "feat/bundle-moon-receive-and-clean-restart",
+      "base": "da72c93",
+      "a": 19,
+      "b": 4,
+      "conflicts": 0
+    },
+    {
+      "left": "feat/moon-screen-version-catalog",
+      "right": "feat/bundle-moon-receive-and-clean-restart",
+      "base": "da72c93",
+      "a": 35,
+      "b": 4,
+      "conflicts": 1
+    }
+  ],
+  "sourceId": "10452198256f3d6c96b7887e",
+  "updatedAt": "2026-12-26T03:19:23Z",
+  "changes": [
+    "首次收录 9 条远端分支和 5 个版本标签。"
+  ]
+}

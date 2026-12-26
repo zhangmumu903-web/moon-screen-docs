@@ -3,7 +3,7 @@ layout: page
 sidebar: false
 aside: false
 title: 研发概览
-description: 从主线、功能分支和本地补丁追溯版本来源，比较独有提交和合并冲突。
+description: 通过一张示例任务卡了解项目管理，查询 Moon Screen 远端分支、版本标签和合并差异。
 search: false
 ---
 

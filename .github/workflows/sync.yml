@@ -1,0 +1,118 @@
+name: Sync Moon Screen revisions
+run-name: ${{ vars.MOON_SYNC_ENABLED == 'true' && '同步远端分支与版本' || '检查同步程序（离线演示）' }}
+
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: moon-screen-source-sync
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    if: github.event_name == 'workflow_dispatch' && vars.MOON_SYNC_ENABLED != 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Simulate branch and tag changes in disposable repositories
+        run: python3 -B scripts/test_collect.py -v
+      - name: Check the published index
+        run: python3 -I -B scripts/render.py --check
+
+  collect:
+    if: >-
+      github.repository == 'zhangmumu903-web/moon-screen-docs' &&
+      github.ref == 'refs/heads/main' && vars.MOON_SYNC_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: moon-screen-source
+      deployment: false
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+      snapshot: ${{ steps.export.outputs.snapshot }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Read revision metadata
+        id: collect
+        env:
+          READ_KEY: ${{ secrets.MOON_SCREEN_DEPLOY_KEY }}
+          REFRESH: ${{ github.event_name == 'workflow_dispatch' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$READ_KEY"
+          eval "$(ssh-agent -s)" >/dev/null
+          trap 'ssh-agent -k >/dev/null' EXIT
+          ssh-add -q - <<< "$READ_KEY"
+          unset READ_KEY
+          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$RUNNER_TEMP/known_hosts"
+          export GIT_SSH_COMMAND="ssh -F /dev/null -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts -o HostKeyAlgorithms=ssh-ed25519"
+          flags=()
+          if [[ "$REFRESH" == true ]]; then flags+=(--force); fi
+          python3 -I -B scripts/collect.py "${flags[@]}"
+      - name: Pass only the public snapshot
+        id: export
+        if: steps.collect.outputs.changed == 'true'
+        run: echo "snapshot=$(base64 -w0 docs/.vitepress/snapshot.json)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Check documentation revision and previous deployment
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ needs.collect.outputs.changed }}
+        run: |
+          set -euo pipefail
+          current=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Documentation advanced. The next check will use the new revision."
+            exit 0
+          fi
+          if [[ "$CHANGED" == true ]]; then
+            echo "commit=true" >> "$GITHUB_OUTPUT"
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?head_sha=$GITHUB_SHA&per_page=25")
+          if ! jq -e 'any(.workflow_runs[]; .event != "pull_request" and .head_branch == "main" and (.conclusion == "success" or .status != "completed"))' <<< "$runs" > /dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.check.outputs.commit == 'true'
+      - name: Record only generated documentation
+        if: steps.check.outputs.commit == 'true'
+        env:
+          SNAPSHOT: ${{ needs.collect.outputs.snapshot }}
+        run: |
+          set -euo pipefail
+          test -n "$SNAPSHOT"
+          printf '%s' "$SNAPSHOT" | base64 --decode > docs/.vitepress/snapshot.json
+          python3 -I -B scripts/render.py
+          git add -- docs/.vitepress/snapshot.json docs/dev/current.md
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "docs: 同步 Moon Screen 远端分支与版本"
+          git push origin HEAD:refs/heads/main
+      - name: Start Pages build or retry a missing deployment
+        if: steps.check.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/dispatches" -f event_type=moon-screen-revisions

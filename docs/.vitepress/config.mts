@@ -3,6 +3,8 @@ import { defineConfig } from 'vitepress'
 const base = '/moon-screen-docs/'
 const repo = 'https://github.com/zhangmumu903-web/moon-screen-docs'
 const history = [
+  { text: '远端分支与版本动态', link: '/dev/current' },
+  { text: '负责人怎么管项目', link: '/dev/project' },
   { text: '版本沿革与同号差异', link: '/dev/versions' },
   { text: '分支与提交索引', link: '/dev/branches' },
   { text: '合并冲突与处理', link: '/dev/integration' }
@@ -41,9 +43,9 @@ export default defineConfig({
     siteTitle: 'Moon Screen',
     nav: [
       { text: '概览', link: '/', activeMatch: '^/index.md$' },
-      { text: '版本记录', link: history[0].link },
-      { text: '分支索引', link: history[1].link },
-      { text: '研发维护', items: [history[2], ...maintenance], activeMatch: '^/dev/(maintenance|validation|integration|release)' },
+      { text: '分支与版本', link: '/dev/current' },
+      { text: '项目怎么管', link: '/dev/project' },
+      { text: '研发维护', items: [...history.slice(2), ...maintenance], activeMatch: '^/dev/(maintenance|validation|integration|release|versions|branches)' },
       { text: '触屏手册', items: [...guide, ...reference], activeMatch: '^/(guide|reference)/' }
     ],
     sidebar: [

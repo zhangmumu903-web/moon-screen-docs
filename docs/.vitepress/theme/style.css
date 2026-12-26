@@ -46,6 +46,9 @@
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
 }
 .page-head { margin-bottom: 24px; }
+.project-intro { display: flex; flex-wrap: wrap; gap: 5px 18px; background: var(--vp-c-brand-soft); border-radius: 12px; margin-bottom: 17px; padding: 13px 18px; align-items: center; color: var(--vp-c-brand-1); }
+.project-intro span { font-size: 14px; }
+.project-intro:hover span { text-decoration: underline; }
 .page-head h1 { font-size: clamp(30px,3vw,40px); font-weight: 700; line-height: 1.24; letter-spacing: -.042em; }
 .snapshot { font-size: 13px; color: var(--vp-c-text-2); }
 .snapshot time { font: 14px var(--vp-font-family-mono); margin-left: 4px; }
@@ -117,6 +120,45 @@
 .tree-detail a,.section-title a,.overview footer a { font-size: 14px; font-weight: 550; }
 .tree-detail a { color: #a9d8ff; white-space: nowrap; }
 .overview :is(.tree-detail,.section-title,footer) a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tree.live-dashboard { background-color: #0f213e; }
+.live-dashboard > * { position: relative; }
+.sync-head,.sync-head nav,.current-tip,.latest-change,.ref-lookup,.ref-detail {
+  display: flex; align-items: center;
+}
+.sync-head { justify-content: space-between; padding: 22px 30px; border-bottom: 1px solid #c8ddff29; }
+.sync-head h2 { font-size: 18px; }
+.sync-head nav { gap: 22px; color: #d5e3f7; font-size: 14px; }
+.sync-head .sync-log { color: #9ff1d9; padding-left: 22px; border-left: 1px solid #8eabd65c; }
+.live-dashboard a:hover,.ref-detail a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.current-lines { display: grid; grid-template-columns: 1fr 1fr; padding: 27px 0; }
+.current-lines article { min-width: 0; padding: 0 30px; }
+.current-lines article + article { border-left: 1px solid #c8ddff3b; }
+.current-lines h3 { font-size: 15px; font-weight: 550; color: #a6ccff; display: flex; align-items: center; gap: 9px; }
+.current-lines h3::before { content: ''; width: 8px; height: 8px; background: currentColor; border-radius: 50%; }
+.current-feature h3 { color: #77e9c9; }
+.current-tip { margin: 10px 0 8px; gap: 16px; flex-wrap: wrap; }
+.current-tip strong { font: 650 clamp(28px,3vw,37px)/1.2 var(--vp-font-family-mono); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.current-tip code { padding: 3px 8px; background: #95b9f320; border-radius: 6px; color: #d8eaff; font-size: 14px; }
+.current-lines p { font: 14px/1.6 var(--vp-font-family-mono); color: #c0d3ec; overflow-wrap: anywhere; }
+.current-lines .no-line { margin-top: 13px; }
+.latest-change { gap: 20px; padding: 16px 30px; background: #0816298c; font-size: 14px; border-top: 1px solid #c8ddff29; }
+.latest-change h3 { font-weight: 600; white-space: nowrap; }
+.latest-change p { flex: 1; color: #d6e4fb; overflow-wrap: anywhere; }
+.latest-change a { color: #a9d8ff; white-space: nowrap; }
+.ref-lookup { gap: 18px; padding: 17px 22px; border: 1px solid var(--vp-c-divider); border-radius: 13px; margin-top: 18px; }
+.ref-lookup label { font-weight: 600; white-space: nowrap; font-size: 15px; }
+.select-wrap { position: relative; flex: 1; min-width: 0; }
+.select-wrap::after { content: ''; position: absolute; pointer-events: none; top: calc(50% - 6px); right: 16px; width: 8px; height: 8px; border: solid var(--vp-c-text-2); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+#ref-select { display: block; cursor: pointer; appearance: none; padding: 10px 34px 10px 12px; border-radius: 8px; border: 1px solid var(--vp-c-divider); width: 100%; background: var(--vp-c-bg-alt); color: var(--vp-c-text-1); font: 14px/1.5 var(--vp-font-family-mono); text-overflow: ellipsis; }
+#ref-select:focus-visible,.archive summary:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: 3px; }
+.ref-detail { gap: 14px; flex-wrap: wrap; color: var(--vp-c-text-2); font-size: 14px; overflow-wrap: anywhere; }
+.ref-detail :first-child { color: var(--vp-c-text-1); font: 600 15px var(--vp-font-family-mono); }
+.ref-detail a { color: var(--vp-c-brand-1); }
+.pair-name { overflow-wrap: anywhere; min-width: 0; }
+.state.unknown { color: var(--vp-c-text-2); }
+.archive { margin-top: 20px; }
+.archive summary { cursor: pointer; width: fit-content; color: var(--vp-c-brand-1); font-size: 15px; font-weight: 550; }
+.archive .tree { margin-top: 14px; }
 .compare,.field-guide { margin-top: 36px; }
 .section-title { margin-bottom: 15px; }
 .section-title a,.overview footer a { color: var(--vp-c-brand-1); }
@@ -148,6 +190,9 @@
   .pair { grid-template-columns: 1.4fr .9fr 1fr 1fr 1.1fr 10px; padding: 0 14px; gap: 6px; }
   .tree-detail { padding: 14px 20px; }
   .node { padding: 0 12px; }
+  .ref-lookup { flex-wrap: wrap; gap: 12px; }
+  .ref-detail { width: 100%; }
+  .ref-detail a { margin-left: auto; }
 }
 @media(max-width: 760px) {
   .page-head { align-items: start; flex-direction: column; gap: 4px; margin-bottom: 13px; }
@@ -155,6 +200,24 @@
   .snapshot,.snapshot time { font-size: 12px; }
   .overview { padding: 24px 16px; }
   .overview h2 { font-size: 19px; }
+  .sync-head { padding: 15px 17px; align-items: stretch; flex-direction: column; gap: 9px; }
+  .sync-head h2 { font-size: 16px; }
+  .sync-head nav { gap: 12px; font-size: 13px; flex-wrap: wrap; }
+  .sync-head .sync-log { border: 0; padding: 0; margin-left: auto; }
+  .current-lines { padding: 18px 0; }
+  .current-lines article { padding: 0 16px; }
+  .current-lines h3 { font-size: 13px; }
+  .current-lines p { font-size: 12px; }
+  .current-tip { display: grid; gap: 6px; justify-items: start; }
+  .current-tip strong { font-size: clamp(21px,5.2vw,28px); }
+  .current-tip code { font-size: 12px; }
+  .latest-change { display: grid; grid-template-columns: 1fr auto; gap: 5px; font-size: 13px; padding: 13px 16px; }
+  .latest-change p { grid-column: 1/-1; grid-row: 2; line-height: 1.65; }
+  .ref-lookup { padding: 13px 15px; gap: 8px; }
+  .select-wrap { flex-basis: 100%; }
+  .ref-detail { gap: 3px 12px; font-size: 12px; }
+  .ref-detail :first-child { font-size: 13px; }
+  #ref-select { font-size: 13px; }
   .tree { border-radius: 14px; }
   .tree-head { padding: 15px 15px 0; }
   .tree-head h2 { font-size: 16px; }

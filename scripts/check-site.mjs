@@ -18,7 +18,7 @@ for (const file of files) {
   pages.set(file, { html, ids })
 }
 
-for (const file of ['index', 'dev/versions', 'dev/branches', 'dev/integration',
+for (const file of ['index', 'dev/current', 'dev/project', 'dev/versions', 'dev/branches', 'dev/integration',
   'dev/maintenance', 'dev/validation', 'dev/release',
   'guide/getting-started', 'guide/network', 'guide/system',
   'guide/files', 'reference/faq', 'reference/versions']) {

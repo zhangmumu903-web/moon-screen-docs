@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  repository_dispatch:
+    types: [moon-screen-revisions]
 
 permissions:
   contents: read
@@ -23,6 +25,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify the generated branch and version index
+        run: python3 -I -B scripts/render.py --check
+      - name: Exercise branch, tag and version changes with local Git fixtures
+        run: python3 -B scripts/test_collect.py -v
       - run: npm test
       - name: Upload static site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
@@ -39,12 +45,17 @@ jobs:
       group: github-pages
       cancel-in-progress: false
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Check that this build is still current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
       - name: Publish to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
