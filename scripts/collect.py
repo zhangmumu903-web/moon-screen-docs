@@ -174,17 +174,25 @@ def collect(db, default, heads, tags, reference_id, previous):
     comparisons = [compare(db, heads, l, r) for l, r in pairs if l in heads and r in heads]
     data = dict(defaultBranch=default, branches=branches, tags=labels, comparisons=comparisons,
                 sourceId=reference_id)
-    if previous and all(previous.get(k) == v for k, v in data.items()):
+    same = previous and all(previous.get(k) == v for k, v in data.items())
+    run = os.environ.get('MOON_CAPTURE_RUN')
+    if same and (not run or previous.get('captureRun')):
         return previous
+    if run:
+        if not re.fullmatch('[1-9][0-9]{0,19}', run):
+            raise SyncError('Invalid workflow run number.')
+        data['captureRun'] = run
     data['updatedAt'] = datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
-    data['changes'] = changes(previous, data)
+    data['changes'] = ([f'云端首次核对完成，{len(branches)} 条分支和 {len(labels)} 个版本标签与原记录一致。']
+                       if same else changes(previous, data))
     return data
 
 
 def synchronize(repo, output, force=False):
     before = remote_state(repo)
     old = json.loads(output.read_text(encoding='utf8')) if output.is_file() else None
-    if old and old.get('sourceId') == before[-1] and not force:
+    first_cloud = os.environ.get('MOON_CAPTURE_RUN') and old and not old.get('captureRun')
+    if old and old.get('sourceId') == before[-1] and not force and not first_cloud:
         return False
 
     temp = os.environ.get('RUNNER_TEMP') or None

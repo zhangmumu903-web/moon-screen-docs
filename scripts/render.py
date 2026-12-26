@@ -19,11 +19,17 @@ def render(data):
     branches = data['branches']
     tags = data['tags']
     default = data['defaultBranch']
+    capture = data.get('captureRun')
+    if capture and (not capture.isascii() or not capture.isdecimal()):
+        raise ValueError('Expected a numeric workflow run ID.')
+    origin = ([f"这份数据来自[云端采集记录](https://github.com/zhangmumu903-web/moon-screen-docs/actions/runs/{capture})。"
+               "计划每 10 分钟检查一次。分支和版本未变时，页面保留上次更新日期。", ''] if capture else [])
     lines = [
         '---', 'editLink: false', '---', '',
         '# 远端分支与版本动态', '',
         f"数据更新于 **{local:%Y-%m-%d %H:%M}**（北京时间）。共 **{len(branches)}** 条远端分支、"
-        f"**{len(tags)}** 个版本标签。时间表示最近一次收录变化的时刻。", '',
+        f"**{len(tags)}** 个版本标签。", '',
+        *origin,
         '第一次使用可先看[负责人怎么管项目](./project)。需要核对本地补丁时，查看[历史版本记录](./versions#patches)。', '',
         '## 最近一次变化 {#changes}', '',
         *['- ' + item for item in data['changes']], '',

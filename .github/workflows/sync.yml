@@ -48,6 +48,7 @@ jobs:
         env:
           READ_KEY: ${{ secrets.MOON_SCREEN_DEPLOY_KEY }}
           REFRESH: ${{ github.event_name == 'workflow_dispatch' }}
+          MOON_CAPTURE_RUN: ${{ github.run_id }}
         shell: bash
         run: |
           set -euo pipefail

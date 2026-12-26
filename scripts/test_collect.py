@@ -81,6 +81,17 @@ class RevisionSync(unittest.TestCase):
         self.git('tag', '-d', 'v2.0.0')
         self.assertEqual(self.sync()['tags'], [])
 
+    def test_cloud_provenance_is_stable_until_a_change(self):
+        self.sync()
+        with patch.dict(os.environ, MOON_CAPTURE_RUN='112'):
+            self.assertEqual(self.sync()['captureRun'], '112')
+        before = self.out.read_bytes()
+        with patch.dict(os.environ, MOON_CAPTURE_RUN='113'):
+            self.assertFalse(collect.synchronize(self.repo.as_uri(), self.out, force=True))
+            self.assertEqual(self.out.read_bytes(), before)
+            self.commit_version('2.0.2')
+            self.assertEqual(self.sync()['captureRun'], '113')
+
     def test_rejected_version_preserves_snapshot(self):
         self.sync()
         before = self.out.read_bytes()

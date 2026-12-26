@@ -50,7 +50,9 @@
 .project-intro span { font-size: 14px; }
 .project-intro:hover span { text-decoration: underline; }
 .page-head h1 { font-size: clamp(30px,3vw,40px); font-weight: 700; line-height: 1.24; letter-spacing: -.042em; }
-.snapshot { font-size: 13px; color: var(--vp-c-text-2); }
+.snapshot { font-size: 13px; color: var(--vp-c-text-2); display: flex; flex-wrap: wrap; gap: 0 16px; }
+.snapshot a { color: var(--vp-c-brand-1); font-weight: 550; }
+.snapshot a:hover { text-decoration: underline; }
 .snapshot time { font: 14px var(--vp-font-family-mono); margin-left: 4px; }
 .overview h2 { font-size: 22px; font-weight: 650; line-height: 1.4; letter-spacing: -.035em; }
 .overview :is(a,button):focus-visible { outline: 3px solid #85b9ff; outline-offset: 3px; }

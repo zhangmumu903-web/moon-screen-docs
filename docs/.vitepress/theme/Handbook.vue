@@ -14,6 +14,9 @@ const primary = [
 ]
 
 const updatedAt = Date.parse(snapshot.updatedAt)
+const capture = 'captureRun' in snapshot ? String(snapshot.captureRun) : ''
+const runLink = /^\d+$/.test(capture)
+  ? 'https://github.com/zhangmumu903-web/moon-screen-docs/actions/runs/' + capture : ''
 const updated = Number.isFinite(updatedAt)
   ? new Intl.DateTimeFormat('sv-SE', {
       timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -82,7 +85,10 @@ const dev = (path: string) => withBase('/dev/' + path)
   <main class="overview">
     <header class="page-head">
       <h1>Moon Screen 研发文档</h1>
-      <span v-if="updated" class="snapshot">数据更新于 <time :datetime="snapshot.updatedAt">{{ updated }}</time> 北京时间</span>
+      <div class="snapshot">
+        <span v-if="updated">数据更新于 <time :datetime="snapshot.updatedAt">{{ updated }}</time> 北京时间</span>
+        <a v-if="runLink" :href="runLink" target="_blank" rel="noopener noreferrer">本次云端采集 ↗</a>
+      </div>
     </header>
 
     <a class="project-intro" :href="dev('project.html')">
