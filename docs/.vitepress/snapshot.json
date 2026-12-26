@@ -53,12 +53,12 @@
     },
     {
       "name": "codex/moon-screen-20261221-ce35e6db",
-      "sha": "83754ec",
-      "ahead": 1,
+      "sha": "31b72a2",
+      "ahead": 2,
       "behind": 4,
-      "version": "1.2.23",
-      "build": "20261223",
-      "date": "2026.12.21",
+      "version": "1.2.33",
+      "build": "20261234",
+      "date": "2026.12.26",
       "consistent": true
     },
     {
@@ -145,10 +145,10 @@
       "conflicts": 1
     }
   ],
-  "sourceId": "10452198256f3d6c96b7887e",
-  "captureRun": "51890991602",
-  "updatedAt": "2026-12-26T03:33:27Z",
+  "sourceId": "9cc1bedb85eb2a7d5f80804e",
+  "captureRun": "51935353877",
+  "updatedAt": "2026-12-26T10:34:22Z",
   "changes": [
-    "云端首次核对完成，9 条分支和 5 个版本标签与原记录一致。"
+    "分支 codex/moon-screen-20261221-ce35e6db 从 v1.2.23 · 83754ec 更新至 v1.2.33 · 31b72a2"
   ]
 }

@@ -4,15 +4,15 @@ editLink: false
 
 # 远端分支与版本动态
 
-数据更新于 **2026-12-26 11:33**（北京时间）。共 **9** 条远端分支、**5** 个版本标签。
+数据更新于 **2026-12-26 18:34**（北京时间）。共 **9** 条远端分支、**5** 个版本标签。
 
-这份数据来自[云端采集记录](https://github.com/zhangmumu903-web/moon-screen-docs/actions/runs/51890991602)。计划每 10 分钟检查一次。分支和版本未变时，页面保留上次更新日期。
+这份数据来自[云端采集记录](https://github.com/zhangmumu903-web/moon-screen-docs/actions/runs/51935353877)。计划每 10 分钟检查一次。分支和版本未变时，页面保留上次更新日期。
 
 第一次使用可先看[负责人怎么管项目](./project)。需要核对本地补丁时，查看[历史版本记录](./versions#patches)。
 
 ## 最近一次变化 {#changes}
 
-- 云端首次核对完成，9 条分支和 5 个版本标签与原记录一致。
+- 分支 codex/moon-screen-20261221-ce35e6db 从 v1.2.23 · 83754ec 更新至 v1.2.33 · 31b72a2
 
 ## 远端分支 {#branches}
 
@@ -25,7 +25,7 @@ editLink: false
 | `feat/bundle-moon-receive-and-clean-restart` · `daa0bc7` | 未标注 | 4 / 19 |
 | `12.11版本` · `7231ab4` | 未标注 | 0 / 18 |
 | `12.12更新` · `07260eb` | v1.2.15 · 20261214 | 0 / 13 |
-| `codex/moon-screen-20261221-ce35e6db` · `83754ec` | v1.2.23 · 20261223 | 1 / 4 |
+| `codex/moon-screen-20261221-ce35e6db` · `31b72a2` | v1.2.33 · 20261234 | 2 / 4 |
 | `feat/factory-mode` · `35b6510` | 未标注 | 0 / 173 |
 | `feat/transfer-progress` · `6ef30bc` | 未标注 | 0 / 179 |
 | `剩余时间测试` · `d206bd1` | 未标注 | 0 / 132 |
