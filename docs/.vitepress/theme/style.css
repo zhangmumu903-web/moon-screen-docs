@@ -1,0 +1,130 @@
+:root {
+  --vp-c-brand-1: #09735e;
+  --vp-c-brand-2: #096550;
+  --vp-c-brand-3: #087961;
+  --vp-c-brand-soft: #0c927517;
+  --vp-c-text-1: #192834;
+  --vp-c-text-2: #52616e;
+  --vp-c-bg-alt: #f6f9fa;
+  --vp-c-divider: #e1e7e9;
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --cover: #eff8f4;
+  --dots: #8cc7b7;
+}
+.dark {
+  --vp-c-brand-1: #75e1be;
+  --vp-c-brand-2: #65dcb8;
+  --vp-c-brand-3: #0b7866;
+  --vp-c-brand-soft: #54ecbc1c;
+  --vp-c-text-1: #edf4f6;
+  --vp-c-text-2: #b0bec7;
+  --vp-c-bg: #131b23;
+  --vp-c-bg-alt: #10171f;
+  --vp-c-bg-soft: #1d2933;
+  --vp-c-divider: #30404e;
+  --cover: #192f31;
+  --dots: #508477;
+}
+.VPNavBarTitle .title { letter-spacing: -.45px; font-size: 18px; }
+.VPNavBarTitle .logo { height: 30px; }
+.vp-doc h1 { letter-spacing: -.02em; }
+.vp-doc :is(p, li) { line-height: 1.95; }
+.vp-doc :is(th, td) { padding: 12px 15px; line-height: 1.8; }
+.vp-doc table { display: table; width: 100%; }
+.vp-doc tr:nth-child(2n) { background: var(--vp-c-bg-alt); }
+.vp-doc :is(th, td):first-child { width: 30%; }
+.handbook {
+  max-width: 1184px;
+  margin: 0 auto;
+  padding: 34px 32px 60px;
+}
+.handbook a { color: inherit; text-decoration: none; }
+.handbook a svg {
+  width: 18px; height: 18px; fill: none;
+  stroke: currentColor; stroke-width: 1.9;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.intro {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48fr 52fr;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(115deg, var(--cover) 12%, transparent 140%),
+              radial-gradient(ellipse at 74% 84%, #64dec168, transparent 58%), var(--cover);
+}
+.copy { padding: 52px 0 56px clamp(36px, 5vw, 64px); position: relative; z-index: 1; }
+.eyebrow { font-size: 14px; letter-spacing: .065em; font-weight: 600; color: var(--vp-c-brand-1); }
+.eyebrow span { display: inline-block; margin: 0 6px 2px 0; background: currentColor; width: 19px; height: 2px; vertical-align: middle; }
+.copy h1 { font-weight: 710; font-size: clamp(40px, 5vw, 65px); line-height: 1.1; letter-spacing: -.058em; margin: 14px 0 18px; }
+.copy p { font-size: 18px; line-height: 1.8; color: var(--vp-c-text-2); }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 30px; }
+.actions a {
+  display: inline-flex; gap: 12px; align-items: center; font-size: 15px; font-weight: 600;
+  padding: 11px 21px; border-radius: 11px;
+  transition: background-color .2s;
+}
+.actions a.start { color: white; background: var(--vp-c-brand-3); }
+.actions a.start:hover { background: #045a49; }
+.actions a.faq { box-shadow: inset 0 0 0 1px #7a989759; }
+.actions a.faq:hover { background: var(--vp-c-bg); }
+.hardware { position: relative; padding: 12px 28px 10px 0; }
+.display { position: relative; width: 100%; display: block; filter: drop-shadow(1px 16px 14px #0c302e33); }
+.raster { position: absolute; inset: -70px; background-image: radial-gradient(var(--dots) .9px, transparent .9px); background-size: 15px 15px; mask-image: radial-gradient(ellipse 65% 53% at 59% 48%, black 54%, transparent); }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin: 41px 0 18px; }
+.handbook h2 { font-size: 23px; line-height: 1.5; font-weight: 660; letter-spacing: -.03em; }
+.section-header a { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 550; color: var(--vp-c-brand-1); }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; }
+.topic {
+  border: solid 1px var(--vp-c-divider); padding: 23px 24px 22px;
+  border-radius: 17px; transition: border-color .2s, box-shadow .2s;
+}
+.icon { display: grid; place-content: center; width: 42px; height: 42px; border-radius: 12px; }
+.handbook .icon svg { width: 24px; height: 24px; stroke-width: 1.75; }
+.topic:hover { border-color: var(--vp-c-brand-1); box-shadow: 0 6px 21px #194a3d0d; }
+.topic h3 { font-weight: 640; font-size: 18px; margin: 18px 0 7px; }
+.topic p { font-size: 15px; line-height: 1.7; color: var(--vp-c-text-2); text-wrap: balance; }
+.questions { display: grid; grid-template-columns: 1fr 2.6fr; border-top: 1px solid var(--vp-c-divider); margin-top: 42px; padding: 34px 0 20px; }
+.questions h2 { margin-top: 8px; }
+.questions a { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: solid 1px var(--vp-c-divider); }
+.questions a:hover { color: var(--vp-c-brand-1); }
+.questions svg { color: var(--vp-c-brand-1); }
+@media (max-width: 960px) {
+  .handbook { padding: 24px; }
+  .copy { padding: 34px 0 38px 30px; }
+  .copy p { font-size: 16px; }
+  .hardware { padding-right: 4px; }
+  .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .topic { padding: 20px; }
+}
+@media (max-width: 720px) {
+  .handbook { padding: 16px 18px 32px; }
+  .intro { display: block; border-radius: 20px; }
+  .copy { padding: 28px 22px 0; text-align: center; }
+  .copy h1 { font-size: clamp(34px, 10vw, 48px); margin: 9px 0 12px; }
+  .eyebrow { font-size: 13px; }
+  .eyebrow span { display: none; }
+  .copy p { font-size: 15px; }
+  .actions { justify-content: center; margin-top: 18px; gap: 10px; }
+  .actions a { padding: 9px 16px; gap: 7px; font-size: 14px; }
+  .hardware { margin: auto; max-width: 380px; padding: 8px 12px 14px; }
+  .raster { inset: 0; }
+  .section-header { margin: 29px 0 14px; }
+  .section-header a { font-size: 13px; }
+  .handbook h2 { font-size: 20px; }
+  .grid { gap: 10px; }
+  .topic { padding: 16px 14px; border-radius: 14px; }
+  .topic h3 { font-size: 16px; margin: 13px 0 5px; }
+  .topic p { font-size: 14px; }
+  .icon { width: 36px; height: 36px; }
+  .questions { display: block; border: none; padding: 0; margin-top: 30px; }
+  .questions a { font-size: 15px; }
+  .vp-doc :is(th, td) { padding: 8px 9px; overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .copy { padding: 24px 10px 0; }
+  .grid { grid-template-columns: 1fr; }
+  .topic .icon { float: left; margin: 0 14px 30px 0; }
+  .topic h3 { margin-top: 0; }
+}
