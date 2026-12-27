@@ -3,19 +3,19 @@
   "branches": [
     {
       "name": "main",
-      "sha": "a08bac2",
+      "sha": "b3c47f9",
       "ahead": 0,
       "behind": 0,
-      "version": "1.2.25",
-      "build": "20261225",
-      "date": "2026.12.20",
+      "version": "1.2.36",
+      "build": "20261237",
+      "date": "2026.12.27",
       "consistent": true
     },
     {
       "name": "feat/moon-screen-version-catalog",
       "sha": "3e97375",
-      "ahead": 20,
-      "behind": 4,
+      "ahead": 19,
+      "behind": 8,
       "version": "1.2.30",
       "build": "20261230",
       "date": "2026.12.23",
@@ -25,7 +25,7 @@
       "name": "feat/bundle-moon-receive-and-clean-restart",
       "sha": "daa0bc7",
       "ahead": 4,
-      "behind": 19,
+      "behind": 24,
       "version": null,
       "build": null,
       "date": null,
@@ -35,7 +35,7 @@
       "name": "12.11版本",
       "sha": "7231ab4",
       "ahead": 0,
-      "behind": 18,
+      "behind": 23,
       "version": null,
       "build": null,
       "date": null,
@@ -45,7 +45,7 @@
       "name": "12.12更新",
       "sha": "07260eb",
       "ahead": 0,
-      "behind": 13,
+      "behind": 18,
       "version": "1.2.15",
       "build": "20261214",
       "date": "2026.12.14",
@@ -54,8 +54,8 @@
     {
       "name": "codex/moon-screen-20261221-ce35e6db",
       "sha": "31b72a2",
-      "ahead": 2,
-      "behind": 4,
+      "ahead": 0,
+      "behind": 7,
       "version": "1.2.33",
       "build": "20261234",
       "date": "2026.12.26",
@@ -65,7 +65,7 @@
       "name": "feat/factory-mode",
       "sha": "35b6510",
       "ahead": 0,
-      "behind": 173,
+      "behind": 178,
       "version": null,
       "build": null,
       "date": null,
@@ -75,7 +75,7 @@
       "name": "feat/transfer-progress",
       "sha": "6ef30bc",
       "ahead": 0,
-      "behind": 179,
+      "behind": 184,
       "version": null,
       "build": null,
       "date": null,
@@ -85,7 +85,7 @@
       "name": "剩余时间测试",
       "sha": "d206bd1",
       "ahead": 0,
-      "behind": 132,
+      "behind": 137,
       "version": null,
       "build": null,
       "date": null,
@@ -93,6 +93,16 @@
     }
   ],
   "tags": [
+    {
+      "name": "v1.2.36",
+      "sha": "b3c47f9",
+      "version": "1.2.36"
+    },
+    {
+      "name": "v1.2.35",
+      "sha": "47a5dbc",
+      "version": "1.2.35"
+    },
     {
       "name": "v1.2.25",
       "sha": "a08bac2",
@@ -123,18 +133,18 @@
     {
       "left": "main",
       "right": "feat/moon-screen-version-catalog",
-      "base": "17495d0",
-      "a": 4,
-      "b": 20,
-      "conflicts": 5
+      "base": "83754ec",
+      "a": 8,
+      "b": 19,
+      "conflicts": 8
     },
     {
       "left": "main",
       "right": "feat/bundle-moon-receive-and-clean-restart",
       "base": "da72c93",
-      "a": 19,
+      "a": 24,
       "b": 4,
-      "conflicts": 0
+      "conflicts": 3
     },
     {
       "left": "feat/moon-screen-version-catalog",
@@ -145,10 +155,12 @@
       "conflicts": 1
     }
   ],
-  "sourceId": "9cc1bedb85eb2a7d5f80804e",
-  "captureRun": "51935353877",
-  "updatedAt": "2026-12-26T10:34:22Z",
+  "sourceId": "7aac46689854e6090ffe536f",
+  "captureRun": "52105493982",
+  "updatedAt": "2026-12-27T12:02:26Z",
   "changes": [
-    "分支 codex/moon-screen-20261221-ce35e6db 从 v1.2.23 · 83754ec 更新至 v1.2.33 · 31b72a2"
+    "分支 main 从 v1.2.25 · a08bac2 更新至 v1.2.36 · b3c47f9",
+    "新增标签 v1.2.36 · v1.2.36 · b3c47f9",
+    "新增标签 v1.2.35 · v1.2.35 · 47a5dbc"
   ]
 }
